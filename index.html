@@ -1,524 +1,229 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ziqiao Xu — Mathematics</title>
+  <meta name="description" content="Ziqiao Xu, ALGANT mathematics master's student in Regensburg. Open to remote working-student roles in AI operations, data support and software testing, 15 hours per week.">
+  <meta name="theme-color" content="#101214">
+  <title>Ziqiao Xu | Mathematics, Data & AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg:       #0e0e0f;
-      --bg2:      #141416;
-      --bg3:      #1c1c1f;
-      --border:   rgba(255,255,255,0.07);
-      --border2:  rgba(255,255,255,0.13);
-      --text:     #e8e4dc;
-      --muted:    #6e6e6e;
-      --accent:   #c0c0c0;
-      --accent2:  #a0a0a0;
-      --serif:    'EB Garamond', Georgia, serif;
-      --mono:     'DM Mono', monospace;
+      color-scheme: dark;
+      --bg: #101214; --surface: #181b1e; --text: #ebe7df;
+      --secondary: #c3beb4; --muted: #aaa99f; --accent: #c1d9cb;
+      --line: #343a3b; --serif: 'EB Garamond', Georgia, serif;
+      --mono: 'DM Mono', ui-monospace, monospace;
     }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.75;
-      min-height: 100vh;
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 19px/1.65 var(--serif); }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .skip { position: absolute; top: -80px; left: 1rem; z-index: 20; background: var(--text); color: var(--bg); padding: .5rem 1rem; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font-size: 23px; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 24px; }
+    .nav-links a { font: 12px/1.5 var(--mono); color: var(--secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; padding: 78px 0 64px; align-items: center; }
+    .eyebrow { font: 11px/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+    h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; font-weight: 400; margin: 0 0 20px; letter-spacing: -.025em; }
+    .intro { font-size: 24px; line-height: 1.45; color: var(--secondary); margin: 0 0 15px; max-width: 32ch; }
+    .hero-detail { color: var(--muted); margin: 0 0 26px; max-width: 48ch; font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { display: inline-block; font: 12px/1.5 var(--mono); padding: 12px 17px; border: 1px solid var(--line); text-decoration: none; }
+    .button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .button:hover { border-color: var(--accent); }
+    figure { margin: 0; }
+    .portrait { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; object-position: 38% center; border: 1px solid var(--line); }
+    figcaption { margin-top: 12px; color: var(--muted); font: 11px/1.7 var(--mono); }
+    .availability { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); gap: 24px; }
+    .availability p { margin: 0; }
+    .label { display: block; font: 10px/1.8 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    section.content { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 29px; font-weight: 400; line-height: 1.2; margin: 0; }
+    h3 { font-weight: 500; font-size: 23px; margin: 0 0 5px; line-height: 1.35; }
+    p { margin: 0 0 16px; }
+    .copy { color: var(--secondary); }
+    .copy > :last-child { margin-bottom: 0; }
+    .item + .item { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 26px; }
+    .meta { font: 11px/1.8 var(--mono); color: var(--muted); margin-bottom: 10px; }
+    .item p:not(.meta) { color: var(--secondary); margin-bottom: 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 12px/1.8 var(--mono); }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .skills div { border-left: 1px solid var(--line); padding-left: 16px; }
+    .skills dt { color: var(--text); font-size: 18px; }
+    .skills dd { color: var(--muted); font-size: 17px; margin: 6px 0 0; }
+    .research-title { font-size: 21px; }
+    .note { font-size: 16px; color: var(--muted); }
+    .contact-email { font-size: clamp(21px, 3vw, 29px); overflow-wrap: anywhere; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 28px 0; font: 11px/1.7 var(--mono); color: var(--muted); }
+    footer p { margin: 0; }
+    @media (max-width: 900px) {
+      .hero { gap: 32px; }
+      section.content { grid-template-columns: 150px minmax(0, 1fr); gap: 30px; }
+      .nav-links { gap: 16px; }
     }
-
-    /* Grain overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.6;
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 36px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 12px; }
+      .nav-links { gap: 10px 18px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 0 32px; gap: 28px; }
+      .intro { font-size: 23px; }
+      .portrait { aspect-ratio: 1.65; }
+      .availability { grid-template-columns: 1fr; gap: 12px; }
+      .availability .label { display: inline-block; width: 105px; margin: 0; }
+      section.content { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
+      .skills { grid-template-columns: 1fr; gap: 18px; }
+      footer { flex-direction: column; }
     }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.4rem 3rem;
-      background: rgba(14,14,15,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-name {
-      font-family: var(--serif);
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* ─── HERO ─── */
-    #hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 0 3rem;
-      gap: 4rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-text { padding-top: 6rem; }
-
-    .hero-tag {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 1.2rem;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.3rem;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-title {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 2rem;
-    }
-
-    .hero-bio {
-      font-size: 1.05rem;
-      color: #b8b4ac;
-      max-width: 46ch;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* Banner image */
-    .banner {
-      width: 100%;
-      height: 450px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 0.7rem 1.6rem;
-      border-radius: 2px;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0e0e0f;
-    }
-
-    .btn-primary:hover { background: #d0d0d0; }
-
-    .btn-ghost {
-      border: 1px solid var(--border2);
-      color: var(--muted);
-    }
-
-    .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
-
-    .hero-photo {
-      padding-top: 6rem;
-      position: relative;
-
-      /* ── SIZE: change max-width to make the photo wider / narrower ── */
-      max-width: 600px;
-      margin-left: 2rem;  /* 数字越大越往右 */
-    }
-
-    .hero-photo img {
-      width: 100%;
-      display: block;
-
-      
-    }
-
-    .photo-placeholder {
-      display: none;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border: 1px solid var(--border);
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero-photo img[style*="display:none"] + .photo-placeholder {
-      display: flex;
-    }
-
-    /* ─── SECTIONS ─── */
-    section {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    section.visible { opacity: 1; transform: none; }
-
-    h2 {
-      font-size: 2rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.4rem;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .section-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0 0 2.5rem 0;
-    }
-
-    /* ─── UNDERLINE LINK ─── */
-    .text-link {
-      font-family: var(--serif);
-      font-size: 1rem;
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--muted);
-      transition: text-decoration-color 0.2s;
-    }
-
-    .text-link:hover {
-      text-decoration-color: var(--text);
-    }
-
-    /* ─── ABOUT ─── */
-    .about-text p { margin-bottom: 1.1rem; color: #c0bbb2; }
-
-    /* ─── PUBLICATIONS ─── */
-    .pub-list { display: flex; flex-direction: column; gap: 0; }
-
-    .pub-item {
-      padding: 1.6rem 0;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      transition: background 0.2s;
-    }
-
-    .pub-item:hover { background: rgba(255,255,255,0.015); }
-    .pub-item:first-child { border-top: 1px solid var(--border); }
-
-    .pub-year {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      padding-top: 0.2rem;
-      letter-spacing: 0.05em;
-    }
-
-    .pub-title {
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .pub-authors {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .pub-venue {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent2);
-    }
-
-    .pub-links {
-      margin-top: 0.6rem;
-      display: flex;
-      gap: 0.8rem;
-    }
-
-    .pub-links a {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    .pub-links a:hover { border-color: var(--accent); }
-
-    /* ─── CV ─── */
-    .cv-section {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .cv-desc {
-      font-size: 1rem;
-      color: #b0aba2;
-      max-width: 52ch;
-    }
-
-    /* ─── CONTACT ─── */
-    .contact-email-line {
-      font-family: var(--serif);
-      font-size: 1rem;
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--muted);
-      transition: text-decoration-color 0.2s;
-    }
-
-    .contact-email-line:hover {
-      text-decoration-color: var(--text);
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      opacity: 0.6;
-    }
-
-    /* ─── SCROLL LINE ─── */
-    .progress-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      background: var(--accent);
-      z-index: 200;
-      transition: width 0.1s linear;
-      opacity: 0.7;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 768px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { gap: 1.5rem; }
-      #hero { grid-template-columns: 1fr; padding: 0 1.5rem; min-height: auto; padding-top: 7rem; padding-bottom: 4rem; }
-      .hero-photo { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-item { border-right: none !important; }
-      section { padding: 4rem 1.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; --bg: white; --text: #17212b; --secondary: #303b44; --muted: #46505a; --accent: #17212b; --line: #ccc; }
+      body { font-size: 12pt; } .wrap { width: 100%; } .skip, nav, .actions, figure, footer { display: none; }
+      .hero, section.content { display: block; padding: 16px 0; } h2 { margin-bottom: 12px; } .item { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-
-<div class="progress-bar" id="progress"></div>
-
-<!-- ─── BANNER IMAGE ─── -->
-<!-- 修改 src 为你的图片路径，如 images/banner.jpg -->
-<!-- 建议图片尺寸：宽 1600px 以上，高 400-600px，横向扁平构图 -->
-<img class="banner" src="image/naiwa.png" alt="banner">
-
-<nav>
-  <span class="nav-name">Ziqiao Xu</span>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#preprints">Preprints</a></li>
-    <li><a href="#cv">CV</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- ─── HERO ─── -->
-<section id="hero" style="border:none; opacity:1; transform:none; max-width:100%; padding:0 3rem;">
-  <div class="hero-text">
-    <p class="hero-tag">University of Regensburg</p>
-    <h1>Ziqiao Xu</h1>
-    <p class="hero-title">Master's Student · ALGANT Program</p>
-    <p class="hero-bio">
-      <!-- 修改这里：一两句话说明你的研究方向和所在机构 -->
-      Welcome to my page! I am a master's student in the ALGANT program at the University of Regensburg. 
-      I am interested in number theory, algebraic geometry, representation theory and playing Valorant.
-    </p>
-  </div>
-
-  <div class="hero-photo">
-    <!-- 修改 src 为你的照片路径，如 images/photo.jpg -->
-    <!-- 建议使用正方形或竖向裁剪的照片 -->
-    <img src="image/my_photo.jpg" alt="Ziqiao Xu" onerror="this.style.display='none'">
-    <div class="photo-placeholder">Photo</div>
-  </div>
-</section>
-
-<!-- ─── ABOUT ─── -->
-<section id="about">
-  <h2>About Me</h2>
-  <hr class="section-divider">
-  <div class="about-text">
-      <!-- 修改这里：个人介绍，把研究方向也包含进来，2-3段 -->
-      <p>I am a master's student in the ALGANT program at the University of Regensburg. My research interests include number theory, algebraic geometry, and representation theory.</p>
-      <p>I am pursuing a master's degree through the ALGANT program, with my first year at the University of Regensburg and my second year at the University of Bordeaux.</p>
-      <p>Outside of mathematics, I enjoy watching movies and playing Valorant.</p>
-    </div>
-</section>
-
-<!-- ─── PUBLICATIONS ─── -->
-<section id="publications">
-  <h2>Publications</h2>
-  <hr class="section-divider">
-  <div class="pub-list">
-
-    <!-- 复制此块添加更多论文 -->
-    <div class="pub-item">
-      <span class="pub-year">2025</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#main">Ziqiao Xu</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
       <div>
-        <p class="pub-title">Generalizations of Catalan Numbers and Combinatorics</p>
-        <p class="pub-authors">Z, Xu, Z, Liu, Z, Wang</p>
-        <p class="pub-venue">The 7th International Conference on Computing and Data Science(2025),2755-2721</p>
-        <div class="pub-links">
-          <a href="catalan.pdf">PDF</a>
+        <p class="eyebrow">Mathematics / Data / AI</p>
+        <h1>Ziqiao Xu</h1>
+        <p class="intro">Bringing a mathematics background to practical software and AI work.</p>
+        <p class="hero-detail">I'm a first-year ALGANT master's student at the University of Regensburg, looking for a remote working-student role in AI operations, data support or software testing.</p>
+        <div class="actions">
+          <a class="button primary" href="CV.pdf">View CV</a>
+          <a class="button" href="https://github.com/XzqzqX">GitHub</a>
+          <a class="button" href="mailto:ziqiaoxu678@gmail.com">Get in touch</a>
         </div>
       </div>
+      <figure>
+        <img class="portrait" src="image/my_photo.jpg" alt="Ziqiao Xu presenting mathematics at a blackboard" width="1225" height="754" fetchpriority="high">
+        <figcaption>Mathematics is my starting point. Practical work is my next step.</figcaption>
+      </figure>
     </div>
-
-    
-  </div>
-</section>
-
-<!-- ─── PREPRINTS ─── -->
-<section id="preprints">
-  <h2>Preprints</h2>
-  <hr class="section-divider">
-  <div class="pub-list">
-
-    <!-- 复制此块添加更多预印本 -->
-    <div class="pub-item">
-      <span class="pub-year">2026</span>
-      <div>
-        <p class="pub-title">Recurrence relations for the coefficients of the confluent and Gauss hypergeometric functions in the complex plane</p>
-        <p class="pub-authors">Zi-Qiao Xu, Zhong-Xuan Mao, Jing-Feng Tian</p>
-        <p class="pub-venue">arXiv preprint</p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2603.16465">arXiv</a>
-          <a href="https://arxiv.org/pdf/2603.16465">PDF</a>
-        </div>
+    <div class="availability" aria-label="Availability">
+      <p><span class="label">Based in</span>Regensburg, Germany</p>
+      <p><span class="label">Availability</span>15 hours per week</p>
+      <p><span class="label">Looking for</span>Remote student opportunities</p>
+    </div>
+    <section class="content" id="about">
+      <h2>About</h2>
+      <div class="copy">
+        <p>My background is in mathematics, with undergraduate programming coursework in Python, C/C++ and C#. I am now looking to apply that foundation through practical work: preparing data, checking results, testing software and maintaining useful documentation.</p>
+        <p>I contribute to NCEPUwiki, an open-source student knowledge base, and regularly use ChatGPT, Codex and Gemini. I am interested in learning how teams turn small, clearly defined tasks into reliable tools and workflows.</p>
+        <dl class="skills">
+          <div><dt>Programming foundations</dt><dd>Python, C/C++ and C#; introductory machine-learning coursework, including an LSTM assignment.</dd></div>
+          <div><dt>Documentation & collaboration</dt><dd>LaTeX, Markdown and GitHub pull requests; contributions to student guides and reference material.</dd></div>
+          <div><dt>Mathematical background</dt><dd>Analysis, algebra, probability, numerical analysis and optimization coursework.</dd></div>
+          <div><dt>Languages</dt><dd>Chinese (native); English C1 (IELTS).</dd></div>
+        </dl>
       </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ─── CV ─── -->
-<section id="cv">
-  <h2>CV</h2>
-  <hr class="section-divider">
-  <div class="cv-section">
-    <p class="cv-desc">
-      Below is my curriculum vitae, you can download it using the link below. Last updated 03/2026.
-    </p>
-    <!-- 修改 href 为你的 CV 文件路径 -->
-    <a href="CV.pdf" class="text-link" download>Download CV (PDF)</a>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
-<section id="contact">
-  <h2>Contact</h2>
-  <hr class="section-divider">
-  <!-- 修改为你的邮箱 -->
-  <a href="mailto:ziqiaoxu678@gmail.com" class="contact-email-line">ziqiaoxu678@gmail.com</a>
-</section>
-
-<footer>
-  <p>© Ziqiao Xu</p>
-</footer>
-
-<script>
-  // Scroll progress bar
-  window.addEventListener('scroll', () => {
-    const scroll = window.scrollY;
-    const height = document.body.scrollHeight - window.innerHeight;
-    document.getElementById('progress').style.width = (scroll / height * 100) + '%';
-  });
-
-  // Intersection observer for fade-in
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('section:not(#hero)').forEach(s => observer.observe(s));
-</script>
+    </section>
+    <section class="content" id="work">
+      <h2>Projects &<br>contributions</h2>
+      <div>
+        <article class="item">
+          <p class="meta">2025 - 2026 / Open-source documentation</p>
+          <h3>NCEPUwiki</h3>
+          <p>I created and updated Markdown guides on Information and Computing Science, study-abroad applications and student onboarding. Eight of my pull requests have been merged into the project.</p>
+          <div class="links">
+            <a href="https://github.com/NCEPUwiki/NCEPUwiki/pull/7">Degree guide #7</a>
+            <a href="https://github.com/NCEPUwiki/NCEPUwiki/pull/33">Study-abroad guide #33</a>
+            <a href="https://github.com/NCEPUwiki/NCEPUwiki/pull/53">Guide update #53</a>
+          </div>
+        </article>
+        <article class="item">
+          <p class="meta">Personal project / HTML, CSS, GitHub Pages</p>
+          <h3>This website</h3>
+          <p>A personal website bringing together my background, contributions and research. I maintain its content and links using a static HTML/CSS page hosted on GitHub Pages.</p>
+          <div class="links"><a href="https://github.com/XzqzqX/XzqzqX.github.io">View repository</a></div>
+        </article>
+        <article class="item">
+          <p class="meta">Undergraduate coursework / Machine learning</p>
+          <h3>LSTM course assignment</h3>
+          <p>Applied an LSTM model in a machine-learning course assignment. This was an introductory learning project and an early step toward practical work with data and models.</p>
+        </article>
+      </div>
+    </section>
+    <section class="content" id="education">
+      <h2>Education</h2>
+      <div>
+        <article class="item">
+          <p class="meta">2026 - present</p>
+          <h3>ALGANT Master's Programme in Mathematics</h3>
+          <p>First year at the University of Regensburg, Germany. Second year planned at the University of Bordeaux, France.</p>
+        </article>
+        <article class="item">
+          <p class="meta">September 2022 - June 2026</p>
+          <h3>BSc in Information and Computing Science</h3>
+          <p>North China Electric Power University, Baoding, China.</p>
+          <p class="note">Relevant coursework: Python Programming, Data Structures and Algorithms, Machine Learning, Data Analysis, Software Engineering, Probability Theory, Numerical Analysis and Nonlinear Programming.</p>
+        </article>
+        <article class="item">
+          <h3>Selected awards</h3>
+          <p>Third Prize in the national final of the National College Student Mathematics Competition (2025); First Prize in the preliminary round (2024). University Second-Class Scholarship (2024, 2025).</p>
+        </article>
+      </div>
+    </section>
+    <section class="content" id="research">
+      <h2>Research</h2>
+      <div>
+        <p class="copy">My academic interests include number theory, algebraic geometry, representation theory and analysis.</p>
+        <article class="item" id="preprints">
+          <p class="meta">2026 / Preprint</p>
+          <h3 class="research-title">Recurrence relations for the coefficients of the confluent and Gauss hypergeometric functions in the complex plane</h3>
+          <p>Zi-Qiao Xu, Zhong-Xuan Mao, Jing-Feng Tian</p>
+          <div class="links"><a href="https://arxiv.org/abs/2601.10040">arXiv:2601.10040</a><a href="https://arxiv.org/pdf/2601.10040">Read PDF</a></div>
+        </article>
+        <article class="item" id="publications">
+          <p class="meta">2025 / Conference publication</p>
+          <h3 class="research-title">Generalizations of Catalan Numbers and Combinatorics</h3>
+          <p>Z. Xu, Z. Liu, Z. Wang<br>The 7th International Conference on Computing and Data Science (2025).</p>
+          <div class="links"><a href="catalan.pdf">Read PDF</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="content" id="cv">
+      <h2>CV</h2>
+      <div class="copy">
+        <p>A one-page overview of my education, programming foundations, open-source contributions and research. Updated November 2026.</p>
+        <div class="actions"><a class="button primary" href="CV.pdf" download="Ziqiao_Xu_CV.pdf">Download CV</a><a class="button" href="CV.tex" download>LaTeX source</a></div>
+      </div>
+    </section>
+    <section class="content" id="contact">
+      <h2>Contact</h2>
+      <div class="copy">
+        <p>I am available for approximately 15 hours per week and can start immediately. I would welcome a conversation about remote working-student roles or a well-scoped collaborative project.</p>
+        <p><a class="contact-email" href="mailto:ziqiaoxu678@gmail.com">ziqiaoxu678@gmail.com</a></p>
+        <div class="links"><a href="https://github.com/XzqzqX">GitHub profile</a></div>
+        <p class="note" style="margin-top:20px">Outside work and study, I enjoy films and playing Valorant.</p>
+      </div>
+    </section>
+    <footer><p>&copy; 2026 Ziqiao Xu</p><p>Regensburg, Germany / Updated November 2026</p></footer>
+  </main>
 </body>
 </html>
